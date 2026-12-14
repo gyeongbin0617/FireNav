@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #0f172a;
+  color: #0f172a;
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 24px;
+}
+
+.app-container {
+  width: min(1440px, 96vw);
+  background: #f8fafc;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(340px, 0.95fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "header header"
+    "map panel";
+}
+
+.app-header {
+  grid-area: header;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 18px 28px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-row h1 {
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.badge.disconnected {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.badge.connected {
+  background: #15803d;
+  color: #dcfce7;
+}
+
+.status-banner {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.status-banner.safe {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-banner.danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.map-section {
+  grid-area: map;
+  padding: 22px 20px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+#floor-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  font-size: 0.92rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.dot.user { background: #2563eb; }
+.dot.exit { background: #16a34a; }
+.dot.fire { background: #dc2626; }
+
+.line.safe-path {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: #16a34a;
+}
+
+.control-panel {
+  grid-area: panel;
+  padding: 22px 26px 22px 12px;
+  background: #f1f5f9;
+  border-left: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.sensor-info.three-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.sensor-box {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sensor-box.alert {
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+
+.sensor-box .label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.sensor-box strong {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.sensor-box.alert strong {
+  color: #dc2626;
+}
+
+.exit-bar {
+  background: #eff6ff;
+  border: 1.5px solid #93c5fd;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+  color: #1e3a8a;
+}
+
+.exit-bar strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(0.94);
+}
+
+.btn.secondary { background: #0284c7; }
+.btn.danger { background: #dc2626; }
+.btn.neutral { background: #64748b; }
+.btn.primary { background: #2563eb; }
+
+@media (max-width: 960px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "map"
+      "panel";
+  }
+
+  .control-panel {
+    border-left: none;
+    border-top: 1px solid #e2e8f0;
+    padding: 18px 20px;
+  }
+
+  .sensor-info.three-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sensor-box {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
